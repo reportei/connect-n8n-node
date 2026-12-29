@@ -1,0 +1,30 @@
+{
+	"node": "@reportei/n8n-nodes-reportei-connect.reporteiConnect",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Analytics"],
+	"alias": [
+		"social media",
+		"instagram",
+		"facebook",
+		"tiktok",
+		"linkedin",
+		"youtube",
+		"meta ads",
+		"google ads",
+		"metrics",
+		"reports"
+	],
+	"resources": {
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/reportei/n8n-nodes-reportei-connect#readme"
+			}
+		],
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/reportei/n8n-nodes-reportei-connect#credentials"
+			}
+		]
+	}
+}
