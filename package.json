@@ -3,9 +3,9 @@
 	"version": "0.1.0",
 	"description": "n8n nodes for Reportei Connect: connect your customers' marketing accounts, read their metrics, publish posts and receive events",
 	"license": "MIT",
-	"homepage": "https://github.com/reportei/n8n-nodes-reportei-connect#readme",
+	"homepage": "https://github.com/reportei/connect-n8n-node#readme",
 	"bugs": {
-		"url": "https://github.com/reportei/n8n-nodes-reportei-connect/issues"
+		"url": "https://github.com/reportei/connect-n8n-node/issues"
 	},
 	"keywords": [
 		"n8n-community-node-package",
@@ -25,7 +25,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/reportei/n8n-nodes-reportei-connect.git"
+		"url": "https://github.com/reportei/connect-n8n-node.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",

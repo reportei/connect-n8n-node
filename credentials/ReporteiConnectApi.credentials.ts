@@ -16,7 +16,7 @@ export class ReporteiConnectApi implements ICredentialType {
 		dark: 'file:../icons/reporteiConnect.dark.svg',
 	};
 
-	documentationUrl = 'https://github.com/reportei/n8n-nodes-reportei-connect#credentials';
+	documentationUrl = 'https://github.com/reportei/connect-n8n-node#credentials';
 
 	properties: INodeProperties[] = [
 		{

@@ -18,12 +18,12 @@
 	"resources": {
 		"primaryDocumentation": [
 			{
-				"url": "https://github.com/reportei/n8n-nodes-reportei-connect#readme"
+				"url": "https://github.com/reportei/connect-n8n-node#readme"
 			}
 		],
 		"credentialDocumentation": [
 			{
-				"url": "https://github.com/reportei/n8n-nodes-reportei-connect#credentials"
+				"url": "https://github.com/reportei/connect-n8n-node#credentials"
 			}
 		]
 	}
