@@ -1,0 +1,66 @@
+{
+	"name": "@reportei/n8n-nodes-reportei-connect",
+	"version": "0.1.0",
+	"description": "n8n nodes for Reportei Connect: connect your customers' marketing accounts, read their metrics, publish posts and receive events",
+	"license": "MIT",
+	"homepage": "https://github.com/reportei/n8n-nodes-reportei-connect#readme",
+	"bugs": {
+		"url": "https://github.com/reportei/n8n-nodes-reportei-connect/issues"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"reportei",
+		"reportei-connect",
+		"social-media",
+		"metrics",
+		"marketing",
+		"instagram",
+		"facebook",
+		"tiktok",
+		"linkedin"
+	],
+	"author": {
+		"name": "Reportei",
+		"email": "dev@reportei.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/reportei/n8n-nodes-reportei-connect.git"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"publishConfig": {
+		"access": "public"
+	},
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ReporteiConnectApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/ReporteiConnect/ReporteiConnect.node.js",
+			"dist/nodes/ReporteiConnect/ReporteiConnectTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
