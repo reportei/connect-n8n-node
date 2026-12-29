@@ -1,0 +1,193 @@
+{
+  "name": "Weekly Meta Ads metrics",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "schedule",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "customer0",
+              "name": "customerToken",
+              "value": "PASTE_OR_MAP_THE_CUSTOMER_TOKEN",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "customer",
+      "name": "Customer (Replace With Your Database)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "integration",
+        "operation": "getAll",
+        "customerToken": "={{ $json.customerToken }}",
+        "returnAll": true,
+        "filters": {
+          "status": "active"
+        }
+      },
+      "id": "integrations",
+      "name": "Get Active Integrations",
+      "type": "@reportei/n8n-nodes-reportei-connect.reporteiConnect",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "reporteiConnectApi": {
+          "id": "",
+          "name": "Reportei Connect API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "slug",
+              "leftValue": "={{ $json.integration.slug }}",
+              "rightValue": "facebook_ads",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "filter",
+      "name": "Only Meta Ads",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "metric",
+        "operation": "getData",
+        "customerToken": "={{ $('Customer (Replace With Your Database)').first().json.customerToken }}",
+        "platform": "facebook_ads",
+        "integrationId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.uuid }}"
+        },
+        "metrics": [
+          "{\"title\":\"Amount spent\",\"reference_key\":\"fb_ads:spend\",\"component\":\"number_v1\",\"metrics\":[\"spend\"],\"dimensions\":[]}",
+          "{\"title\":\"Top campaigns\",\"reference_key\":\"fb_ads:insights_by_campaign\",\"component\":\"datatable_v1\",\"metrics\":[\"results\",\"cost_per_results\",\"spend\",\"reach\",\"impressions\",\"ctr\",\"cpc\",\"cpm\",\"frequency\"],\"dimensions\":[{\"field\":\"campaign\"}]}"
+        ],
+        "startDate": "={{ $now.minus({ days: 7 }) }}",
+        "endDate": "={{ $now.minus({ days: 1 }) }}",
+        "additionalFields": {}
+      },
+      "id": "metrics",
+      "name": "Get Metrics of the Last 7 Days",
+      "type": "@reportei/n8n-nodes-reportei-connect.reporteiConnect",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "reporteiConnectApi": {
+          "id": "",
+          "name": "Reportei Connect API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Customer (Replace With Your Database)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer (Replace With Your Database)": {
+      "main": [
+        [
+          {
+            "node": "Get Active Integrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Integrations": {
+      "main": [
+        [
+          {
+            "node": "Only Meta Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Meta Ads": {
+      "main": [
+        [
+          {
+            "node": "Get Metrics of the Last 7 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

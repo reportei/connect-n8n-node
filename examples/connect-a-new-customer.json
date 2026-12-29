@@ -1,0 +1,171 @@
+{
+  "name": "Connect a new customer",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "When clicking Execute",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "customer0",
+              "name": "name",
+              "value": "Acme",
+              "type": "string"
+            },
+            {
+              "id": "customer1",
+              "name": "redirectUrl",
+              "value": "https://example.com/connected",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "customer",
+      "name": "New Customer",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "customer",
+        "operation": "create",
+        "name": "={{ $json.name }}"
+      },
+      "id": "create",
+      "name": "Create Customer",
+      "type": "@reportei/n8n-nodes-reportei-connect.reporteiConnect",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ],
+      "credentials": {
+        "reporteiConnectApi": {
+          "id": "",
+          "name": "Reportei Connect API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "store0",
+              "name": "customerId",
+              "value": "={{ $json.uuid }}",
+              "type": "string"
+            },
+            {
+              "id": "store1",
+              "name": "customerToken",
+              "value": "={{ $json.api_token }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "store",
+      "name": "Store Token (Replace With Your Database)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "connectionLink",
+        "operation": "create",
+        "customerToken": "={{ $json.customerToken }}",
+        "expiresInMinutes": 1440,
+        "additionalFields": {
+          "redirectUrl": "={{ $('New Customer').item.json.redirectUrl }}",
+          "locale": "en"
+        }
+      },
+      "id": "link",
+      "name": "Create Connection Link",
+      "type": "@reportei/n8n-nodes-reportei-connect.reporteiConnect",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "credentials": {
+        "reporteiConnectApi": {
+          "id": "",
+          "name": "Reportei Connect API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking Execute": {
+      "main": [
+        [
+          {
+            "node": "New Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Customer": {
+      "main": [
+        [
+          {
+            "node": "Create Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Customer": {
+      "main": [
+        [
+          {
+            "node": "Store Token (Replace With Your Database)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Token (Replace With Your Database)": {
+      "main": [
+        [
+          {
+            "node": "Create Connection Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
