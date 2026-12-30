@@ -21,6 +21,8 @@ Reportei Connect puts social networks, ad platforms, analytics tools, CRMs and e
 
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation, and use the package name `@reportei/n8n-nodes-reportei-connect`.
 
+While the package is not verified by n8n, a self-hosted n8n only installs it with the environment variable `N8N_UNVERIFIED_PACKAGES_ENABLED=true`.
+
 ## Credentials
 
 You need a Reportei Connect account and its API key.

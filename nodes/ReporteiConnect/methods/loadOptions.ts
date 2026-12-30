@@ -21,7 +21,10 @@ export async function getMetrics(this: ILoadOptionsFunctions): Promise<INodeProp
 		qs: { language: 'en' },
 	})) as unknown as { data: CatalogMetric[] };
 
-	return [...data]
+	// Containers only group other items: they return nothing, and the ones without values make the
+	// API refuse the whole request.
+	return data
+		.filter(({ component, metrics }) => component !== 'container_v1' && metrics.length > 0)
 		.sort((a, b) => Number(b.recommended) - Number(a.recommended))
 		.map((metric) => ({
 			name: `${metric.references.title ?? metric.reference_key} (${metric.component.replace(/_v\d+$/, '')})`,

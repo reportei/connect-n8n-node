@@ -84,7 +84,7 @@
           "conditions": [
             {
               "id": "slug",
-              "leftValue": "={{ $json.integration.slug }}",
+              "leftValue": "={{ $json.integration_slug }}",
               "rightValue": "facebook_ads",
               "operator": {
                 "type": "string",

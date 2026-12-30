@@ -34,6 +34,35 @@ export const integrationDescription: INodeProperties[] = [
 	customerTokenField(showForGetMany),
 	...paginationFields(showForGetMany),
 	{
+		displayName: 'Simplify',
+		name: 'simplify',
+		type: 'boolean',
+		default: true,
+		displayOptions: { show: showForGetMany },
+		description: 'Whether to return a simplified version of the response instead of the raw data',
+		routing: {
+			output: {
+				postReceive: [
+					{
+						type: 'setKeyValue',
+						enabled: '={{ $value }}',
+						properties: {
+							uuid: '={{ $responseItem.uuid }}',
+							source_name: '={{ $responseItem.source_name }}',
+							source_id: '={{ $responseItem.source_id }}',
+							status: '={{ $responseItem.status }}',
+							integration_slug: '={{ $responseItem.integration.slug }}',
+							integration_name: '={{ $responseItem.integration.name }}',
+							currency: '={{ $responseItem.currency ?? null }}',
+							created_at: '={{ $responseItem.created_at }}',
+							updated_at: '={{ $responseItem.updated_at }}',
+						},
+					},
+				],
+			},
+		},
+	},
+	{
 		displayName: 'Filters',
 		name: 'filters',
 		type: 'collection',
